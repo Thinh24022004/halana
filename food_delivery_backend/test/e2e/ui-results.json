@@ -1,0 +1,558 @@
+{
+  "ranAt": "2026-12-07T04:06:50.684Z",
+  "results": [
+    {
+      "role": "guest",
+      "path": "/",
+      "ok": true,
+      "issues": [],
+      "textLength": 2943
+    },
+    {
+      "role": "guest",
+      "path": "/restaurants",
+      "ok": true,
+      "issues": [],
+      "textLength": 1474
+    },
+    {
+      "role": "guest",
+      "path": "/restaurants/9ab00a75-9a3a-4d5c-ae2b-4a8c203bce26",
+      "ok": true,
+      "issues": [],
+      "textLength": 1484
+    },
+    {
+      "role": "guest",
+      "path": "/search?q=pizza",
+      "ok": true,
+      "issues": [],
+      "textLength": 1010
+    },
+    {
+      "role": "guest",
+      "path": "/about",
+      "ok": true,
+      "issues": [],
+      "textLength": 2404
+    },
+    {
+      "role": "guest",
+      "path": "/contact",
+      "ok": true,
+      "issues": [],
+      "textLength": 1094
+    },
+    {
+      "role": "guest",
+      "path": "/privacy",
+      "ok": true,
+      "issues": [],
+      "textLength": 3149
+    },
+    {
+      "role": "guest",
+      "path": "/terms",
+      "ok": true,
+      "issues": [],
+      "textLength": 2627
+    },
+    {
+      "role": "guest",
+      "path": "/accessibility",
+      "ok": true,
+      "issues": [],
+      "textLength": 1969
+    },
+    {
+      "role": "guest",
+      "path": "/signin",
+      "ok": true,
+      "issues": [],
+      "textLength": 131
+    },
+    {
+      "role": "guest",
+      "path": "/signup",
+      "ok": true,
+      "issues": [],
+      "textLength": 134
+    },
+    {
+      "role": "guest",
+      "path": "/forgot-password",
+      "ok": true,
+      "issues": [],
+      "textLength": 169
+    },
+    {
+      "role": "customer",
+      "path": "/orders",
+      "ok": true,
+      "issues": [],
+      "textLength": 3833
+    },
+    {
+      "role": "customer",
+      "path": "/orders/e9b5591b-a52b-47c4-a69e-5e9e684b8783",
+      "ok": true,
+      "issues": [],
+      "textLength": 414
+    },
+    {
+      "role": "customer",
+      "path": "/profile",
+      "ok": true,
+      "issues": [],
+      "textLength": 754
+    },
+    {
+      "role": "customer",
+      "path": "/profile/support",
+      "ok": true,
+      "issues": [],
+      "textLength": 701
+    },
+    {
+      "role": "customer",
+      "path": "/profile/support/ba727fde-1cc5-4e43-9166-37b16102aa1b",
+      "ok": true,
+      "issues": [],
+      "textLength": 866
+    },
+    {
+      "role": "customer",
+      "path": "/favorites",
+      "ok": true,
+      "issues": [],
+      "textLength": 597
+    },
+    {
+      "role": "customer",
+      "path": "/settings",
+      "ok": true,
+      "issues": [],
+      "textLength": 1335
+    },
+    {
+      "role": "customer",
+      "path": "/checkout",
+      "ok": true,
+      "issues": [],
+      "textLength": 491
+    },
+    {
+      "role": "customer",
+      "path": "/checkout/offers",
+      "ok": true,
+      "issues": [],
+      "textLength": 599
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/dashboard",
+      "ok": true,
+      "issues": [],
+      "textLength": 978
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders",
+      "ok": true,
+      "issues": [],
+      "textLength": 1717
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders/99a73f78-cce6-47e0-9db7-dbd3b3a2714d",
+      "ok": true,
+      "issues": [],
+      "textLength": 1203
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders/order-cancellation",
+      "ok": true,
+      "issues": [],
+      "textLength": 624
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders/order-cancellation/bc0b073b-6788-421e-8b40-c1c9bfe0a7ec",
+      "ok": true,
+      "issues": [],
+      "textLength": 1202
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders/returns-refunds",
+      "ok": true,
+      "issues": [],
+      "textLength": 784
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/orders/returns-refunds/8bb9d127-db54-4aaf-9f9c-1dfc4b98cafc",
+      "ok": true,
+      "issues": [],
+      "textLength": 1418
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/product",
+      "ok": true,
+      "issues": [],
+      "textLength": 1153
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/add-product",
+      "ok": true,
+      "issues": [],
+      "textLength": 769
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/menu",
+      "ok": true,
+      "issues": [],
+      "textLength": 459
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/discount",
+      "ok": true,
+      "issues": [],
+      "textLength": 976
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/reviews",
+      "ok": true,
+      "issues": [],
+      "textLength": 792
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/income",
+      "ok": true,
+      "issues": [],
+      "textLength": 441
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/income/ledger/538187b2-8eaf-4128-b63c-3d9db3a34562",
+      "ok": true,
+      "issues": [],
+      "textLength": 441
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/bank-accounts",
+      "ok": true,
+      "issues": [],
+      "textLength": 445
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/analytics",
+      "ok": true,
+      "issues": [],
+      "textLength": 465
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/profile",
+      "ok": true,
+      "issues": [],
+      "textLength": 951
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/shop-settings",
+      "ok": true,
+      "issues": [],
+      "textLength": 689
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/support",
+      "ok": true,
+      "issues": [],
+      "textLength": 508
+    },
+    {
+      "role": "pizzapalace",
+      "path": "/enterprise/support/1256fe77-ee68-4f0d-a23c-740eed356b69",
+      "ok": true,
+      "issues": [],
+      "textLength": 666
+    },
+    {
+      "role": "admin",
+      "path": "/admin/dashboard",
+      "ok": true,
+      "issues": [],
+      "textLength": 1480
+    },
+    {
+      "role": "admin",
+      "path": "/admin/customers",
+      "ok": true,
+      "issues": [],
+      "textLength": 1302
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises",
+      "ok": true,
+      "issues": [],
+      "textLength": 1427
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/list",
+      "ok": true,
+      "issues": [],
+      "textLength": 1408
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/9ab00a75-9a3a-4d5c-ae2b-4a8c203bce26",
+      "ok": true,
+      "issues": [],
+      "textLength": 1315
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/9ab00a75-9a3a-4d5c-ae2b-4a8c203bce26/edit",
+      "ok": true,
+      "issues": [],
+      "textLength": 739
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/invitations",
+      "ok": true,
+      "issues": [],
+      "textLength": 812
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/invitations/send",
+      "ok": true,
+      "issues": [],
+      "textLength": 1036
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprises/template",
+      "ok": true,
+      "issues": [],
+      "textLength": 1052
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders",
+      "ok": true,
+      "issues": [],
+      "textLength": 1689
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders/99a73f78-cce6-47e0-9db7-dbd3b3a2714d",
+      "ok": true,
+      "issues": [],
+      "textLength": 2429
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders/bulk-update-tools",
+      "ok": true,
+      "issues": [],
+      "textLength": 1513
+    },
+    {
+      "role": "admin",
+      "path": "/admin/orders/returns-refunds",
+      "ok": true,
+      "issues": [],
+      "textLength": 918
+    },
+    {
+      "role": "admin",
+      "path": "/admin/vouchers",
+      "ok": true,
+      "issues": [],
+      "textLength": 1080
+    },
+    {
+      "role": "admin",
+      "path": "/admin/vouchers/new",
+      "ok": true,
+      "issues": [],
+      "textLength": 998
+    },
+    {
+      "role": "admin",
+      "path": "/admin/vouchers/1d753dfe-176d-445b-899e-cd0442a2c6df",
+      "ok": true,
+      "issues": [],
+      "textLength": 730
+    },
+    {
+      "role": "admin",
+      "path": "/admin/vouchers/1d753dfe-176d-445b-899e-cd0442a2c6df/edit",
+      "ok": true,
+      "issues": [],
+      "textLength": 622
+    },
+    {
+      "role": "admin",
+      "path": "/admin/discount",
+      "ok": true,
+      "issues": [],
+      "textLength": 1077
+    },
+    {
+      "role": "admin",
+      "path": "/admin/discount/1d753dfe-176d-445b-899e-cd0442a2c6df",
+      "ok": true,
+      "issues": [],
+      "textLength": 719
+    },
+    {
+      "role": "admin",
+      "path": "/admin/reviews",
+      "ok": true,
+      "issues": [],
+      "textLength": 3570
+    },
+    {
+      "role": "admin",
+      "path": "/admin/categories",
+      "ok": true,
+      "issues": [],
+      "textLength": 1120
+    },
+    {
+      "role": "admin",
+      "path": "/admin/support",
+      "ok": true,
+      "issues": [],
+      "textLength": 991
+    },
+    {
+      "role": "admin",
+      "path": "/admin/support/ba727fde-1cc5-4e43-9166-37b16102aa1b",
+      "ok": true,
+      "issues": [],
+      "textLength": 988
+    },
+    {
+      "role": "admin",
+      "path": "/admin/finance/commission-fees",
+      "ok": true,
+      "issues": [],
+      "textLength": 952
+    },
+    {
+      "role": "admin",
+      "path": "/admin/finance/commission-fees/new",
+      "ok": true,
+      "issues": [],
+      "textLength": 844
+    },
+    {
+      "role": "admin",
+      "path": "/admin/finance/transaction-fees",
+      "ok": true,
+      "issues": [],
+      "textLength": 1098
+    },
+    {
+      "role": "admin",
+      "path": "/admin/finance/transaction-fees/new",
+      "ok": true,
+      "issues": [],
+      "textLength": 876
+    },
+    {
+      "role": "admin",
+      "path": "/admin/finance/payment-channels",
+      "ok": true,
+      "issues": [],
+      "textLength": 1566
+    },
+    {
+      "role": "admin",
+      "path": "/admin/access/roles",
+      "ok": true,
+      "issues": [],
+      "textLength": 1329
+    },
+    {
+      "role": "admin",
+      "path": "/admin/access/permissions",
+      "ok": true,
+      "issues": [],
+      "textLength": 1929
+    },
+    {
+      "role": "admin",
+      "path": "/admin/platform/audit-logs",
+      "ok": true,
+      "issues": [],
+      "textLength": 1672
+    },
+    {
+      "role": "admin",
+      "path": "/admin/profile",
+      "ok": true,
+      "issues": [],
+      "textLength": 993
+    },
+    {
+      "role": "admin",
+      "path": "/admin/registry",
+      "ok": true,
+      "issues": [],
+      "textLength": 869
+    },
+    {
+      "role": "admin",
+      "path": "/admin/customer",
+      "ok": true,
+      "issues": [],
+      "textLength": 484
+    },
+    {
+      "role": "admin",
+      "path": "/admin/enterprise",
+      "ok": true,
+      "issues": [],
+      "textLength": 486
+    },
+    {
+      "role": "customer",
+      "path": "/admin/dashboard",
+      "ok": true,
+      "issues": [],
+      "textLength": 2966
+    },
+    {
+      "role": "customer",
+      "path": "/enterprise/dashboard",
+      "ok": true,
+      "issues": [],
+      "textLength": 2971
+    },
+    {
+      "role": "guest",
+      "path": "/orders",
+      "ok": true,
+      "issues": [],
+      "textLength": 208
+    }
+  ]
+}

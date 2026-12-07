@@ -1,0 +1,38 @@
+# Secrets: never commit real keys (each project keeps a .env.example)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+out/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases, backups and runtime files
+*.db
+*.db-journal
+*.db.bak-*
+food_delivery_backend/uploads/
+food_delivery_backend/mail-outbox/
+food_delivery_backend/.ui-smoke-tmp/
+food_delivery_app-main/food_delivery_app-main/public/__ui-smoke-login.html
+
+# AI model artifacts (large, produced by train.py)
+health-ai-service-main/health-ai-service-main/model/*.pkl
+health-ai-service-main/health-ai-service-main/models/*.gguf
+
+# Downloaded third-party bundle and editor settings
+bootstrap-5.3.8-dist/
+.vscode/
+.idea/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

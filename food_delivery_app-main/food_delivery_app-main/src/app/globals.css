@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@tailwind utilities;
+
+/* Base reset */
+@layer base {
+  @keyframes auth-form-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .auth-form-route-enter {
+    animation: auth-form-in 0.22s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-form-route-enter {
+      animation: none;
+    }
+  }
+
+  @supports (view-transition-name: none) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.22s;
+      animation-timing-function: ease-out;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* You can remove CSS variables if Tailwind defaults are enough */
+  }
+
+  .dark {
+    /* Dark mode is handled via Tailwind `dark:` utilities */
+  }
+}
+
+@layer base {
+  * {
+  }
+  body {
+    font-family: Inter, "Inter Fallback: BlinkMacSystemFont",
+      "Inter Fallback: Segoe UI", "Inter Fallback: Helvetica Neue",
+      "Inter Fallback: Arial", "Inter Fallback: Noto Sans", system-ui,
+      sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1rem; /* follows Settings → Font Size (html font-size) */
+    line-height: 1.5;
+    background: #f5f5f5;
+    @apply text-black;
+  }
+}
+
+@layer utilities {
+  .enterprise-nav-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(203 213 225) transparent;
+  }
+  .enterprise-nav-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+  .enterprise-nav-scroll::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgb(203 213 225);
+  }
+  .enterprise-nav-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* =====================================================================
+   Admin theme: re-map Tailwind's blue-ish palettes to the brand orange
+   inside the admin area. Tailwind v4 colour utilities read these CSS
+   variables (e.g. .bg-blue-600 -> var(--color-blue-600)), so every admin
+   page follows the brand without editing each component.
+   Green (emerald), red and amber keep their status meaning.
+   ===================================================================== */
+.theme-admin {
+  /* blue + indigo -> orange */
+  --color-blue-50: oklch(98% 0.016 73.684);
+  --color-blue-100: oklch(95.4% 0.038 75.164);
+  --color-blue-200: oklch(90.1% 0.076 70.697);
+  --color-blue-300: oklch(83.7% 0.128 66.29);
+  --color-blue-400: oklch(75% 0.183 55.934);
+  --color-blue-500: oklch(70.5% 0.213 47.604);
+  --color-blue-600: oklch(64.6% 0.222 41.116);
+  --color-blue-700: oklch(55.3% 0.195 38.402);
+  --color-blue-800: oklch(47% 0.157 37.304);
+  --color-blue-900: oklch(40.8% 0.123 38.172);
+  --color-blue-950: oklch(26.6% 0.079 36.259);
+  --color-indigo-50: oklch(98% 0.016 73.684);
+  --color-indigo-100: oklch(95.4% 0.038 75.164);
+  --color-indigo-200: oklch(90.1% 0.076 70.697);
+  --color-indigo-300: oklch(83.7% 0.128 66.29);
+  --color-indigo-400: oklch(75% 0.183 55.934);
+  --color-indigo-500: oklch(70.5% 0.213 47.604);
+  --color-indigo-600: oklch(64.6% 0.222 41.116);
+  --color-indigo-700: oklch(55.3% 0.195 38.402);
+  --color-indigo-800: oklch(47% 0.157 37.304);
+  --color-indigo-900: oklch(40.8% 0.123 38.172);
+  --color-indigo-950: oklch(26.6% 0.079 36.259);
+  /* sky + cyan + teal -> warm amber/orange accents */
+  --color-sky-50: oklch(98.7% 0.022 95.277);
+  --color-sky-100: oklch(96.2% 0.059 95.617);
+  --color-sky-200: oklch(92.4% 0.12 95.746);
+  --color-sky-300: oklch(87.9% 0.169 91.605);
+  --color-sky-400: oklch(82.8% 0.189 84.429);
+  --color-sky-500: oklch(76.9% 0.188 70.08);
+  --color-sky-600: oklch(66.6% 0.179 58.318);
+  --color-sky-700: oklch(55.5% 0.163 48.998);
+  --color-sky-800: oklch(47.3% 0.137 46.201);
+  --color-sky-900: oklch(41.4% 0.112 45.904);
+  --color-cyan-50: oklch(98.7% 0.022 95.277);
+  --color-cyan-100: oklch(96.2% 0.059 95.617);
+  --color-cyan-200: oklch(92.4% 0.12 95.746);
+  --color-cyan-300: oklch(87.9% 0.169 91.605);
+  --color-cyan-400: oklch(82.8% 0.189 84.429);
+  --color-cyan-500: oklch(76.9% 0.188 70.08);
+  --color-cyan-600: oklch(66.6% 0.179 58.318);
+  --color-cyan-700: oklch(55.5% 0.163 48.998);
+  --color-cyan-800: oklch(47.3% 0.137 46.201);
+  --color-cyan-900: oklch(41.4% 0.112 45.904);
+  --color-teal-50: oklch(98% 0.016 73.684);
+  --color-teal-100: oklch(95.4% 0.038 75.164);
+  --color-teal-200: oklch(90.1% 0.076 70.697);
+  --color-teal-300: oklch(83.7% 0.128 66.29);
+  --color-teal-400: oklch(75% 0.183 55.934);
+  --color-teal-500: oklch(70.5% 0.213 47.604);
+  --color-teal-600: oklch(64.6% 0.222 41.116);
+  --color-teal-700: oklch(55.3% 0.195 38.402);
+  --color-teal-800: oklch(47% 0.157 37.304);
+  --color-teal-900: oklch(40.8% 0.123 38.172);
+}
+
+/* Plain-CSS gradients for the company / contact / legal pages.
+   Tailwind v4 gradient utilities use `linear-gradient(... in oklab ...)`, which older
+   browsers drop entirely — leaving white text on a light background. */
+.hf-grad-tile { background-color: #ea580c; background-image: linear-gradient(135deg, #ea580c, #f97316); }
+.hf-grad-cta { background-color: #ea580c; background-image: linear-gradient(90deg, #ea580c, #f97316); }
+.hf-grad-btn { background-color: #f97316; background-image: linear-gradient(90deg, #f97316, #f59e0b); }
+.hf-grad-line { background-image: linear-gradient(90deg, #fdba74, rgba(253, 186, 116, 0)); }
+.hf-overlay-hero { background-image: linear-gradient(90deg, rgba(154, 52, 18, 0.95), rgba(194, 65, 12, 0.85) 50%, rgba(234, 88, 12, 0.6)); }
+.hf-overlay-band { background-image: linear-gradient(90deg, rgba(154, 52, 18, 0.95), rgba(194, 65, 12, 0.9) 50%, rgba(234, 88, 12, 0.8)); }
+.hf-overlay-card { background-image: linear-gradient(0deg, rgba(124, 45, 18, 0.95), rgba(154, 52, 18, 0.65) 50%, rgba(194, 65, 12, 0.1)); }
+.hf-overlay-dark { background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0)); }
+
+/* Tailwind v4 gradient utilities always include a colour-space hint ("to right in oklab").
+   Browsers without gradient-interpolation support drop the whole background-image,
+   leaving white text/icons on a white background. Remove the hint for those browsers. */
+@supports not (background-image: linear-gradient(in oklab, red, blue)) {
+  .bg-gradient-to-t { --tw-gradient-position: to top; }
+  .bg-gradient-to-tr { --tw-gradient-position: to top right; }
+  .bg-gradient-to-r { --tw-gradient-position: to right; }
+  .bg-gradient-to-br { --tw-gradient-position: to bottom right; }
+  .bg-gradient-to-b { --tw-gradient-position: to bottom; }
+  .bg-gradient-to-bl { --tw-gradient-position: to bottom left; }
+  .bg-gradient-to-l { --tw-gradient-position: to left; }
+  .bg-gradient-to-tl { --tw-gradient-position: to top left; }
+}
+
+/* Settings → Appearance → Theme: Dark.
+   The whole page is colour-inverted (hue kept), then photos/videos/maps are inverted back
+   so they keep their real colours. Works on every page without per-component dark styles. */
+html.hf-dark {
+  filter: invert(1) hue-rotate(180deg);
+  background: #fff;
+  color-scheme: light;
+}
+html.hf-dark img,
+html.hf-dark video,
+html.hf-dark canvas,
+html.hf-dark iframe,
+html.hf-dark svg image,
+html.hf-dark [data-keep-colors] {
+  filter: invert(1) hue-rotate(180deg);
+}
+/* Inside a block that keeps its colours (photo heroes), images are not inverted a second time */
+html.hf-dark [data-keep-colors] img,
+html.hf-dark [data-keep-colors] video {
+  filter: none;
+}
+/* …but the wave that blends the hero into the (dark) page below must follow the page colour */
+html.hf-dark [data-keep-colors] > svg:last-child {
+  filter: invert(1) hue-rotate(180deg);
+}

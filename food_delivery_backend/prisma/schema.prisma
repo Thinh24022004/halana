@@ -1,0 +1,510 @@
+// HanalaFood database schema.
+// Column names follow the PascalCase convention the frontend already expects
+// (AccountID, EnterpriseName, ...). SQLite for local development; switch the
+// provider to "mysql" for production (see .env.example).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  AccountID    String    @id @default(uuid())
+  Username     String    @unique
+  Email        String    @unique
+  PasswordHash String
+  Role         String // Customer | Enterprise | Admin
+  Status       String    @default("Active") // Active | Inactive (locked)
+  Avatar       String?
+  AdminRoleID  String? // admins only; null = full access
+  Settings     String    @default("{}") // JSON user preferences (see common/user-settings.ts)
+  CreatedAt    DateTime  @default(now())
+  UpdatedAt    DateTime  @updatedAt
+
+  adminRole          AdminRole? @relation(fields: [AdminRoleID], references: [RoleID])
+  customer           Customer?
+  enterprise         Enterprise?
+  refreshTokens      RefreshToken[]
+  favoriteRestaurants FavoriteRestaurant[]
+  favoriteFoods      FavoriteFood[]
+}
+
+model RefreshToken {
+  TokenID   String    @id @default(uuid())
+  AccountID String
+  TokenHash String    @unique
+  ExpiresAt DateTime
+  RevokedAt DateTime?
+  CreatedAt DateTime  @default(now())
+
+  account Account @relation(fields: [AccountID], references: [AccountID], onDelete: Cascade)
+}
+
+model Customer {
+  CustomerID  String   @id @default(uuid())
+  AccountID   String   @unique
+  FullName    String?
+  PhoneNumber String?
+  Address     String?
+  Latitude    Float?
+  Longitude   Float?
+  CreatedAt   DateTime @default(now())
+
+  account Account  @relation(fields: [AccountID], references: [AccountID], onDelete: Cascade)
+  orders  Order[]
+  reviews Review[]
+  returnRequests ReturnRequest[]
+}
+
+model Enterprise {
+  EnterpriseID   String   @id @default(uuid())
+  AccountID      String   @unique
+  EnterpriseName String
+  PhoneNumber    String
+  Address        String
+  Description    String?
+  AvatarURL      String?
+  OpenHours      String   @default("08:00")
+  CloseHours     String   @default("22:00")
+  DeliveryTime   String   @default("30-45 min")
+  IsOpen         Boolean  @default(true)
+  IsDeleted      Boolean  @default(false)
+  Latitude       Float?
+  Longitude      Float?
+  CreatedAt      DateTime @default(now())
+
+  account   Account              @relation(fields: [AccountID], references: [AccountID], onDelete: Cascade)
+  foods     Food[]
+  orders    Order[]
+  reviews   Review[]
+  vouchers  Voucher[]
+  favorites FavoriteRestaurant[]
+  menus           Menu[]
+  notifications   Notification[]
+  payoutDestinations PayoutDestination[]
+  ledgerEntries   LedgerEntry[]
+  payoutRequests  PayoutRequest[]
+  returnRequests  ReturnRequest[]
+}
+
+model FoodCategory {
+  CategoryID   String   @id @default(uuid())
+  CategoryName String   @unique
+  Description  String?
+  CreatedAt    DateTime @default(now())
+
+  foods Food[]
+}
+
+model Food {
+  FoodID         String    @id @default(uuid())
+  EnterpriseID   String
+  FoodCategoryID String
+  DishName       String
+  Description    String?
+  Price          Float
+  Stock          Int       @default(100)
+  ImageURL       String?
+  IsAvailable    Boolean   @default(true)
+  CreatedAt      DateTime  @default(now())
+  UpdatedAt      DateTime? @updatedAt
+
+  enterprise   Enterprise     @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+  foodCategory FoodCategory   @relation(fields: [FoodCategoryID], references: [CategoryID])
+  orderDetails OrderDetail[]
+  cartItems    CartItem[]
+  favorites    FavoriteFood[]
+}
+
+// One cart per owner: "acc:<AccountID>" for signed-in users, "guest:<guest_token>" for guests
+model CartItem {
+  CartItemID    String   @id @default(uuid())
+  OwnerKey      String
+  FoodID        String
+  Quantity      Int
+  Note          String?
+  PriceSnapshot Float
+  CreatedAt     DateTime @default(now())
+
+  food Food @relation(fields: [FoodID], references: [FoodID], onDelete: Cascade)
+
+  @@unique([OwnerKey, FoodID])
+  @@index([OwnerKey])
+}
+
+model Order {
+  OrderID         String    @id @default(uuid())
+  CustomerID      String
+  EnterpriseID    String
+  Status          String    @default("Pending") // Pending|Confirmed|Preparing|OutForDelivery|Delivered|Completed|Cancelled|Refunded
+  Subtotal        Float
+  DeliveryFee     Float
+  VoucherDiscount Float     @default(0)
+  TotalAmount     Float
+  VoucherID       String?
+  RecipientName   String?
+  RecipientPhone  String
+  DeliveryAddress String
+  DeliveryNote    String?
+  OrderDate       DateTime  @default(now())
+  UpdatedAt       DateTime  @updatedAt
+  DeliveredAt     DateTime?
+  CancelledAt     DateTime?
+  CancelReason    String?
+  DeliveryMethod  String? // SelfDelivery | ThirdParty
+  Metadata        String    @default("{}") // JSON
+  // Platform fees, settled when the order is delivered
+  CommissionAmount     Float?
+  TransactionFeeAmount Float?
+
+  returnRequests ReturnRequest[]
+  customer     Customer      @relation(fields: [CustomerID], references: [CustomerID])
+  enterprise   Enterprise    @relation(fields: [EnterpriseID], references: [EnterpriseID])
+  voucher      Voucher?      @relation(fields: [VoucherID], references: [VoucherID])
+  orderDetails OrderDetail[]
+  payments     Payment[]
+
+  @@index([CustomerID])
+  @@index([EnterpriseID])
+}
+
+model OrderDetail {
+  OrderDetailID String  @id @default(uuid())
+  OrderID       String
+  FoodID        String
+  Quantity      Int
+  UnitPrice     Float
+  SubTotal      Float
+  Note          String?
+  AppliedCommissionPercent Float?
+  CommissionLineAmount     Float?
+
+  order Order @relation(fields: [OrderID], references: [OrderID], onDelete: Cascade)
+  food  Food  @relation(fields: [FoodID], references: [FoodID])
+  returnItems ReturnRequestItem[]
+}
+
+model Payment {
+  PaymentID     String    @id @default(uuid())
+  OrderID       String
+  PaymentMethod String // Cash | Stripe | VNPay
+  PaymentStatus String    @default("Pending") // Pending | Paid | Failed | Refunded
+  PaymentDate   DateTime?
+  TransactionID String?
+  CreatedAt     DateTime  @default(now())
+
+  order Order @relation(fields: [OrderID], references: [OrderID], onDelete: Cascade)
+}
+
+model Review {
+  ReviewID     String    @id @default(uuid())
+  CustomerID   String
+  EnterpriseID String
+  Rating       Int?
+  Comment      String?
+  Images       String    @default("[]") // JSON array of image URLs
+  IsHidden     Boolean   @default(false)
+  CreatedAt    DateTime  @default(now())
+  UpdatedAt    DateTime? @updatedAt
+
+  customer   Customer   @relation(fields: [CustomerID], references: [CustomerID], onDelete: Cascade)
+  enterprise Enterprise @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+}
+
+model Voucher {
+  VoucherID       String    @id @default(uuid())
+  Code            String    @unique
+  EnterpriseID    String?
+  DiscountPercent Float?
+  DiscountAmount  Float?
+  MinOrderValue   Float?
+  MaxUsage        Int?
+  UsedCount       Int       @default(0)
+  ExpiryDate      DateTime?
+  Status          String    @default("Pending") // Pending | Approved | Rejected
+  CreatedBy       String    @default("Admin") // Admin | Enterprise
+  CreatedAt       DateTime  @default(now())
+  UpdatedAt       DateTime  @updatedAt
+
+  enterprise Enterprise? @relation(fields: [EnterpriseID], references: [EnterpriseID])
+  orders     Order[]
+}
+
+model FavoriteRestaurant {
+  AccountID    String
+  EnterpriseID String
+  CreatedAt    DateTime @default(now())
+
+  account    Account    @relation(fields: [AccountID], references: [AccountID], onDelete: Cascade)
+  enterprise Enterprise @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+
+  @@id([AccountID, EnterpriseID])
+}
+
+model FavoriteFood {
+  AccountID String
+  FoodID    String
+  CreatedAt DateTime @default(now())
+
+  account Account @relation(fields: [AccountID], references: [AccountID], onDelete: Cascade)
+  food    Food    @relation(fields: [FoodID], references: [FoodID], onDelete: Cascade)
+
+  @@id([AccountID, FoodID])
+}
+
+// ---------------------------------------------------------------------------
+// Enterprise portal (phase 2)
+// ---------------------------------------------------------------------------
+
+model Menu {
+  MenuID       String   @id @default(uuid())
+  EnterpriseID String
+  MenuName     String
+  Description  String?
+  CreatedAt    DateTime @default(now())
+
+  enterprise Enterprise @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+}
+
+model Notification {
+  NotificationID String    @id @default(uuid())
+  EnterpriseID   String
+  Type           String // ORDER_CREATED
+  Title          String
+  Body           String?
+  Data           String    @default("{}") // JSON
+  ReadAt         DateTime?
+  CreatedAt      DateTime  @default(now())
+
+  enterprise Enterprise @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+
+  @@index([EnterpriseID, CreatedAt])
+}
+
+// Bank account / e-wallet that payouts are sent to
+model PayoutDestination {
+  DestinationID     String    @id @default(uuid())
+  EnterpriseID      String
+  Kind              String // BankAccount | EWallet
+  Label             String?
+  IsDefault         Boolean   @default(false)
+  IsActive          Boolean   @default(true)
+  BankName          String?
+  BankCode          String?
+  AccountHolderName String?
+  AccountNumber     String?
+  BranchName        String?
+  CountryCode       String?   @default("VN")
+  ProviderCode      String?
+  WalletRef         String?
+  WalletDisplayName String?
+  VerifiedAt        DateTime?
+  CreatedAt         DateTime  @default(now())
+  UpdatedAt         DateTime? @updatedAt
+
+  enterprise     Enterprise      @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+  payoutRequests PayoutRequest[]
+}
+
+// Money in (order income) / money out (withdrawals, refunds) for a restaurant
+model LedgerEntry {
+  EntryID         String   @id @default(uuid())
+  EnterpriseID    String
+  TransactionType String // OrderIncome | Withdrawal | Refund
+  Description     String
+  ReferenceType   String? // Order | PayoutRequest | ReturnRequest
+  ReferenceID     String?
+  MoneyFlow       String // in | out
+  Amount          Float
+  Status          String   @default("Completed") // Completed | Pending | Cancelled
+  Metadata        String   @default("{}")
+  CreatedAt       DateTime @default(now())
+
+  enterprise    Enterprise     @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+  payoutRequest PayoutRequest?
+
+  @@index([EnterpriseID, CreatedAt])
+}
+
+model PayoutRequest {
+  PayoutRequestID String   @id @default(uuid())
+  EnterpriseID    String
+  DestinationID   String?
+  LedgerEntryID   String   @unique
+  Amount          Float
+  Currency        String   @default("USD")
+  Status          String   @default("Pending") // Pending | Paid | Cancelled
+  Reason          String?
+  ExpiresAt       DateTime
+  CreatedAt       DateTime @default(now())
+
+  enterprise  Enterprise         @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+  destination PayoutDestination? @relation(fields: [DestinationID], references: [DestinationID])
+  ledgerEntry LedgerEntry        @relation(fields: [LedgerEntryID], references: [EntryID], onDelete: Cascade)
+}
+
+model ReturnRequest {
+  ReturnRequestID   String   @id @default(uuid())
+  OrderID           String
+  CustomerID        String
+  EnterpriseID      String
+  Status            String   @default("PendingReview") // PendingReview | Approved | Rejected | CancelledByCustomer | Completed
+  ReasonCode        String
+  ReasonText        String?
+  RequestedSolution String   @default("RefundOnly")
+  RequestedAmount   Float
+  EnterpriseNote    String?
+  Metadata          String   @default("{}")
+  CreatedAt         DateTime @default(now())
+  UpdatedAt         DateTime @updatedAt
+
+  order      Order               @relation(fields: [OrderID], references: [OrderID], onDelete: Cascade)
+  customer   Customer            @relation(fields: [CustomerID], references: [CustomerID], onDelete: Cascade)
+  enterprise Enterprise          @relation(fields: [EnterpriseID], references: [EnterpriseID], onDelete: Cascade)
+  items      ReturnRequestItem[]
+}
+
+model ReturnRequestItem {
+  ItemID          String @id @default(uuid())
+  ReturnRequestID String
+  OrderDetailID   String
+  Quantity        Int
+  LineAmount      Float
+
+  returnRequest ReturnRequest @relation(fields: [ReturnRequestID], references: [ReturnRequestID], onDelete: Cascade)
+  orderDetail   OrderDetail   @relation(fields: [OrderDetailID], references: [OrderDetailID], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------------------
+// Phase 3: OTP, support, invitations, settings, fee rules, audit log
+// ---------------------------------------------------------------------------
+
+// One-time codes sent by email (password reset, enterprise activation)
+model OtpCode {
+  OtpID      String    @id @default(uuid())
+  Purpose    String // PasswordReset | EnterpriseActivation
+  Subject    String // AccountID (reset) or InvitationID (activation)
+  CodeHash   String
+  Attempts   Int       @default(0)
+  ExpiresAt  DateTime
+  VerifiedAt DateTime?
+  UsedAt     DateTime?
+  CreatedAt  DateTime  @default(now())
+
+  @@index([Purpose, Subject])
+}
+
+model SupportTicket {
+  TicketID        String    @id @default(uuid())
+  AccountID       String
+  Subject         String
+  Description     String?
+  Category        String    @default("General")
+  Status          String    @default("Pending") // Pending | InProgress | Resolved | Closed
+  AssignedAdminID String?
+  CreatedAt       DateTime  @default(now())
+  UpdatedAt       DateTime? @updatedAt
+
+  messages SupportMessage[]
+
+  @@index([AccountID])
+}
+
+model SupportMessage {
+  MessageID       String   @id @default(uuid())
+  TicketID        String
+  SenderAccountID String
+  SenderRole      String
+  Body            String
+  CreatedAt       DateTime @default(now())
+
+  ticket SupportTicket @relation(fields: [TicketID], references: [TicketID], onDelete: Cascade)
+}
+
+model EnterpriseInvitation {
+  InvitationID        String    @id @default(uuid())
+  AccountID           String
+  Email               String
+  PhoneNumber         String
+  EnterpriseNameDraft String?
+  TokenHash           String    @unique
+  Status              String    @default("Pending") // Pending | Accepted | Expired | Revoked
+  ExpiresAt           DateTime
+  AcceptedAt          DateTime?
+  Step1At             DateTime?
+  OtpVerifiedAt       DateTime?
+  LinkClickedAt       DateTime?
+  SentByAccountID     String?
+  LastSentAt          DateTime  @default(now())
+  CreatedAt           DateTime  @default(now())
+}
+
+model AppSetting {
+  Key       String   @id
+  Value     String
+  UpdatedAt DateTime @updatedAt
+}
+
+// Commission (charged on food subtotal) and transaction fees (charged on online payments)
+model FeeRule {
+  RuleID              String    @id @default(uuid())
+  Kind                String // CommissionGlobal | CommissionCategory | TransactionGlobal | TransactionChannel
+  RuleName            String?
+  Percent             Float
+  FoodCategoryID      String?
+  PaymentMethod       String?
+  PaymentProviderCode String?
+  IsActive            Boolean   @default(true)
+  ActivatedAt         DateTime?
+  ExpiredAt           DateTime?
+  EffectiveFrom       DateTime  @default(now())
+  EffectiveTo         DateTime?
+  UpdatedByLabel      String?
+  CreatedAt           DateTime  @default(now())
+  UpdatedAt           DateTime? @updatedAt
+
+  @@index([Kind, IsActive])
+}
+
+model AuditLog {
+  AuditLogID  String   @id @default(uuid())
+  AccountID   String?
+  UserLabel   String
+  Role        String
+  Module      String
+  Action      String
+  Status      String // Success | Failure
+  Description String
+  IpAddress   String   @default("")
+  CreatedAt   DateTime @default(now())
+
+  @@index([CreatedAt])
+}
+
+// Admin staff roles (RBAC). Permissions is a JSON array of keys like "orders.manage".
+model AdminRole {
+  RoleID      String    @id @default(uuid())
+  Name        String    @unique
+  Description String?
+  IsSystem    Boolean   @default(false) // system role = full access, cannot be edited or deleted
+  Permissions String    @default("[]")
+  CreatedAt   DateTime  @default(now())
+  UpdatedAt   DateTime? @updatedAt
+
+  accounts Account[]
+}
+
+// Search analytics: powers "trending searches" (normalised query -> how often, last result count)
+model SearchQuery {
+  QueryKey    String   @id // normalised text
+  Display     String // what the user typed (latest)
+  Count       Int      @default(1)
+  ResultCount Int      @default(0)
+  LastAt      DateTime @default(now())
+
+  @@index([LastAt])
+}

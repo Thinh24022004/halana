@@ -1,0 +1,1155 @@
+{
+  "ranAt": "2026-12-07T03:57:22.363Z",
+  "total": 164,
+  "failed": 0,
+  "results": [
+    {
+      "id": "AUTH-01",
+      "section": "1. Authentication",
+      "title": "Register a new customer account",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"account\":{\"id\":\"cfdd2e98-f641-498d-b61c-3e93a238d015\",\"role\":\"Customer\",\"username\":\"u837224\",\"email\":\"u"
+    },
+    {
+      "id": "AUTH-02",
+      "section": "1. Authentication",
+      "title": "Duplicate username is rejected (409)",
+      "status": "PASS",
+      "detail": "409 This username is already registered"
+    },
+    {
+      "id": "AUTH-03",
+      "section": "1. Authentication",
+      "title": "Duplicate email is rejected (409)",
+      "status": "PASS",
+      "detail": "409 This email is already registered"
+    },
+    {
+      "id": "AUTH-04",
+      "section": "1. Authentication",
+      "title": "Invalid email is rejected (400)",
+      "status": "PASS",
+      "detail": "400 Email must contain exactly one \"@\", e.g. name@gmail.com"
+    },
+    {
+      "id": "AUTH-05",
+      "section": "1. Authentication",
+      "title": "Too-short password is rejected (400)",
+      "status": "PASS",
+      "detail": "400 Password must be at least 8 characters"
+    },
+    {
+      "id": "AUTH-06",
+      "section": "1. Authentication",
+      "title": "Mismatched confirm password is rejected",
+      "status": "PASS",
+      "detail": "400 Passwords do not match"
+    },
+    {
+      "id": "AUTH-07",
+      "section": "1. Authentication",
+      "title": "Password without a digit is rejected at registration",
+      "status": "PASS",
+      "detail": "400 Password must contain both letters and numbers"
+    },
+    {
+      "id": "AUTH-08",
+      "section": "1. Authentication",
+      "title": "Username with HTML/special characters is rejected",
+      "status": "PASS",
+      "detail": "400 Username may only contain letters, digits, _ and ."
+    },
+    {
+      "id": "AUTH-09",
+      "section": "1. Authentication",
+      "title": "Login with username",
+      "status": "PASS",
+      "detail": "200 Login successful"
+    },
+    {
+      "id": "AUTH-10",
+      "section": "1. Authentication",
+      "title": "Login with email",
+      "status": "PASS",
+      "detail": "200 Login successful"
+    },
+    {
+      "id": "AUTH-11",
+      "section": "1. Authentication",
+      "title": "Wrong password and unknown user give the same 401 message",
+      "status": "PASS",
+      "detail": "401 Invalid username or password | 401 Invalid username or password"
+    },
+    {
+      "id": "AUTH-12",
+      "section": "1. Authentication",
+      "title": "Locked account cannot log in (403)",
+      "status": "PASS",
+      "detail": "403 Your account has been locked. Please contact support."
+    },
+    {
+      "id": "AUTH-13",
+      "section": "1. Authentication",
+      "title": "Empty login body is rejected (400)",
+      "status": "PASS",
+      "detail": "400 Username and password are required"
+    },
+    {
+      "id": "AUTH-14",
+      "section": "1. Authentication",
+      "title": "/auth/me returns the current user",
+      "status": "PASS",
+      "detail": "200 {\"user\":{\"id\":\"e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"role\":\"Customer\",\"username\":\"customer\",\"email\":\"customer@example.c"
+    },
+    {
+      "id": "AUTH-15",
+      "section": "1. Authentication",
+      "title": "Garbage token is rejected (401)",
+      "status": "PASS",
+      "detail": "401 Authentication required"
+    },
+    {
+      "id": "AUTH-16",
+      "section": "1. Authentication",
+      "title": "Token with a tampered role is rejected",
+      "status": "PASS",
+      "detail": "401 Authentication required"
+    },
+    {
+      "id": "AUTH-17",
+      "section": "1. Authentication",
+      "title": "alg=none token is rejected",
+      "status": "PASS",
+      "detail": "401 Authentication required"
+    },
+    {
+      "id": "AUTH-18",
+      "section": "1. Authentication",
+      "title": "Login sets an httpOnly refresh cookie",
+      "status": "PASS",
+      "detail": "refresh_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50SWQiOiJmOGVjYmE0MC0wNmVhLTRlNDEtOTYyYi0yZDJkYTgyNWFkNGUiLCJyb2xlIjoiQ3VzdG9tZXIiLCJ0eXBlIjoicmVmcmVzaCIsImp0aSI6IjQyNTA4YTg2LWUwNjUtNGFhNi1hYjQ4LTRkZDI1NjE0NmIyMiIsImlhdCI6MTc5NjYxNTgzNywiZXhwIjoxNzk3MjIwNjM3fQ.0jr29rVyVb4i423roClicXbD2a"
+    },
+    {
+      "id": "AUTH-19",
+      "section": "1. Authentication",
+      "title": "Refresh cookie issues a new access token",
+      "status": "PASS",
+      "detail": "200 {\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50SWQiOiJmOGVjYmE0MC0wNmVhLTRlNDEtOTYyYi0yZDJkYTgyNWFkNGU"
+    },
+    {
+      "id": "AUTH-20",
+      "section": "1. Authentication",
+      "title": "Refresh token no longer works after logout",
+      "status": "PASS",
+      "detail": "401 Refresh token expired or revoked"
+    },
+    {
+      "id": "AUTH-21",
+      "section": "1. Authentication",
+      "title": "Forgot-password answers the same for unknown and known emails",
+      "status": "PASS",
+      "detail": "200 {\"success\":true} | 200 {\"success\":true}"
+    },
+    {
+      "id": "AUTH-22",
+      "section": "1. Authentication",
+      "title": "Wrong reset code is rejected",
+      "status": "PASS",
+      "detail": "400 Invalid or expired code"
+    },
+    {
+      "id": "AUTH-23",
+      "section": "1. Authentication",
+      "title": "Reset password without a verified code is rejected",
+      "status": "PASS",
+      "detail": "400 Reset session expired. Please start again"
+    },
+    {
+      "id": "AUTH-24",
+      "section": "1. Authentication",
+      "title": "Change password needs the correct current password",
+      "status": "PASS",
+      "detail": "401 Current password is incorrect"
+    },
+    {
+      "id": "AUTH-25",
+      "section": "1. Authentication",
+      "title": "Repeated wrong logins are throttled (429) or locked",
+      "status": "PASS",
+      "detail": "statuses: 401,401,401,401,401,429,429,429,429,429,429,429"
+    },
+    {
+      "id": "AUTHZ-01",
+      "section": "2. Authorization (role matrix)",
+      "title": "Every protected endpoint returns 401 without a token",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-02",
+      "section": "2. Authorization (role matrix)",
+      "title": "Customer gets 403 on all admin endpoints",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-03",
+      "section": "2. Authorization (role matrix)",
+      "title": "Restaurant gets 403 on all admin endpoints",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-04",
+      "section": "2. Authorization (role matrix)",
+      "title": "Customer gets 403 on restaurant endpoints",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-05",
+      "section": "2. Authorization (role matrix)",
+      "title": "Admin gets 403 on restaurant-owner endpoints",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-06",
+      "section": "2. Authorization (role matrix)",
+      "title": "Super admin can open every admin endpoint",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "AUTHZ-07",
+      "section": "2. Authorization (role matrix)",
+      "title": "Customer cannot create categories",
+      "status": "PASS",
+      "detail": "403 Access denied. Insufficient permissions."
+    },
+    {
+      "id": "AUTHZ-08",
+      "section": "2. Authorization (role matrix)",
+      "title": "Support staff: support tickets yes, staff management no",
+      "status": "PASS",
+      "detail": "tickets 200, staff 403"
+    },
+    {
+      "id": "AUTHZ-09",
+      "section": "2. Authorization (role matrix)",
+      "title": "Finance staff: fees yes, support tickets no",
+      "status": "PASS",
+      "detail": "fees 200, tickets 403"
+    },
+    {
+      "id": "AUTHZ-10",
+      "section": "2. Authorization (role matrix)",
+      "title": "Customer cannot read another customer's profile by account id",
+      "status": "PASS",
+      "detail": "403 Access denied"
+    },
+    {
+      "id": "CAT-01",
+      "section": "3. Catalog & search",
+      "title": "Restaurant list loads",
+      "status": "PASS",
+      "detail": "200 {\"restaurants\":[{\"id\":\"0b9823c7-829a-430d-bbc8-b9b0a87948cc\",\"accountId\":\"9304ac1d-d8d4-44db-b154-debeb679021a\",\"name\":\""
+    },
+    {
+      "id": "CAT-02",
+      "section": "3. Catalog & search",
+      "title": "Locked restaurants are hidden from the public list",
+      "status": "PASS",
+      "detail": "Pizza Palace, Spice Garden Thai, Morning Glory Cafe, Sweet Dreams Bakery, Sandwich Station"
+    },
+    {
+      "id": "CAT-03",
+      "section": "3. Catalog & search",
+      "title": "Restaurant detail loads",
+      "status": "PASS",
+      "detail": "200 {\"id\":\"0b9823c7-829a-430d-bbc8-b9b0a87948cc\",\"accountId\":\"9304ac1d-d8d4-44db-b154-debeb679021a\",\"name\":\"Pizza Palace\",\"d"
+    },
+    {
+      "id": "CAT-04",
+      "section": "3. Catalog & search",
+      "title": "Unknown restaurant returns 404",
+      "status": "PASS",
+      "detail": "404 Restaurant not found"
+    },
+    {
+      "id": "CAT-05",
+      "section": "3. Catalog & search",
+      "title": "Locked restaurant detail is not public",
+      "status": "PASS",
+      "detail": "404 Restaurant not found"
+    },
+    {
+      "id": "CAT-06",
+      "section": "3. Catalog & search",
+      "title": "Food list loads",
+      "status": "PASS",
+      "detail": "200 {\"foods\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"dishName\":\"Margherita Pizza\",\"price\":8.5,\"stock\":200,\"isAvai"
+    },
+    {
+      "id": "CAT-07",
+      "section": "3. Catalog & search",
+      "title": "Food list contains no dishes from locked restaurants",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "CAT-08",
+      "section": "3. Catalog & search",
+      "title": "Negative paging values do not crash (no 500)",
+      "status": "PASS",
+      "detail": "200 {\"foods\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"dishName\":\"Margherita Pizza\",\"price\":8.5,\"stock\":200,\"isAvai"
+    },
+    {
+      "id": "CAT-09",
+      "section": "3. Catalog & search",
+      "title": "Categories load",
+      "status": "PASS",
+      "detail": "200 {\"categories\":[{\"id\":\"9383baf9-0161-4a0c-b77c-0cd9f90c5129\",\"name\":\"Breakfast\",\"description\":\"Pancakes, eggs and morning"
+    },
+    {
+      "id": "SRCH-01",
+      "section": "3. Catalog & search",
+      "title": "Search \"pizza\" finds pizza",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"pizza\",\"type\":\"all\",\"sort\":\"relevance\",\"page\":1,\"limit\":12,\"total\":{\"foods\":1,\"restaurants\":1},\"partialMatch\":"
+    },
+    {
+      "id": "SRCH-02",
+      "section": "3. Catalog & search",
+      "title": "Accent-free Vietnamese query works (\"ca phe\")",
+      "status": "PASS",
+      "detail": "{\"foods\":1,\"restaurants\":2}"
+    },
+    {
+      "id": "SRCH-03",
+      "section": "3. Catalog & search",
+      "title": "SQL-injection-like query is harmless",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"' OR 1=1 --\",\"type\":\"all\",\"sort\":\"relevance\",\"page\":1,\"limit\":12,\"total\":{\"foods\":0,\"restaurants\":0},\"partialM"
+    },
+    {
+      "id": "SRCH-04",
+      "section": "3. Catalog & search",
+      "title": "Very long query does not crash",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"type\":\""
+    },
+    {
+      "id": "SRCH-05",
+      "section": "3. Catalog & search",
+      "title": "Garbage filter values do not crash",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"pizza\",\"type\":\"all\",\"sort\":\"relevance\",\"page\":1,\"limit\":48,\"total\":{\"foods\":0,\"restaurants\":0},\"partialMatch\":"
+    },
+    {
+      "id": "SRCH-06",
+      "section": "3. Catalog & search",
+      "title": "minPrice > maxPrice returns no dishes rather than an error",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"pizza\",\"type\":\"all\",\"sort\":\"relevance\",\"page\":1,\"limit\":12,\"total\":{\"foods\":0,\"restaurants\":1},\"partialMatch\":"
+    },
+    {
+      "id": "SRCH-07",
+      "section": "3. Catalog & search",
+      "title": "Empty suggestion query is OK",
+      "status": "PASS",
+      "detail": "200 {\"query\":\"\",\"foods\":[],\"restaurants\":[],\"categories\":[]}"
+    },
+    {
+      "id": "CART-01",
+      "section": "4. Cart",
+      "title": "Add a dish to the cart",
+      "status": "PASS",
+      "detail": "201 {\"cartId\":\"acc:e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"items\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"quantity"
+    },
+    {
+      "id": "CART-02",
+      "section": "4. Cart",
+      "title": "Cart shows the dish with quantity 2",
+      "status": "PASS",
+      "detail": "{\"cartId\":\"acc:e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"items\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"quantity\":2,\"priceSnapshot\":8.5}]}"
+    },
+    {
+      "id": "CART-03",
+      "section": "4. Cart",
+      "title": "Unknown dish cannot be added",
+      "status": "PASS",
+      "detail": "404 This dish is not available"
+    },
+    {
+      "id": "CART-04",
+      "section": "4. Cart",
+      "title": "Quantity 0 is rejected",
+      "status": "PASS",
+      "detail": "400 quantity must be at least 1"
+    },
+    {
+      "id": "CART-05",
+      "section": "4. Cart",
+      "title": "Negative quantity is rejected",
+      "status": "PASS",
+      "detail": "400 quantity must be at least 1"
+    },
+    {
+      "id": "CART-06",
+      "section": "4. Cart",
+      "title": "Absurd quantity (1,000,000) is rejected or capped",
+      "status": "PASS",
+      "detail": "201 {\"cartId\":\"acc:e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"items\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"quantity"
+    },
+    {
+      "id": "CART-07",
+      "section": "4. Cart",
+      "title": "Update cart quantity",
+      "status": "PASS",
+      "detail": "200 {\"cartId\":\"acc:e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"items\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"quantity"
+    },
+    {
+      "id": "CART-08",
+      "section": "4. Cart",
+      "title": "Fractional quantity is rejected or rounded",
+      "status": "PASS",
+      "detail": "200 {\"cartId\":\"acc:e369f367-1da3-47aa-b1d8-b7cc28c23fbd\",\"items\":[{\"foodId\":\"bdfcd4da-00fb-4cf5-8e1b-c2982c6ec75a\",\"quantity"
+    },
+    {
+      "id": "CART-09",
+      "section": "4. Cart",
+      "title": "Unavailable dish cannot be added",
+      "status": "PASS",
+      "detail": "404 This dish is not available"
+    },
+    {
+      "id": "CART-10",
+      "section": "4. Cart",
+      "title": "Clear cart empties it",
+      "status": "PASS",
+      "detail": "200 {\"success\":true,\"cartId\":null,\"items\":[]}"
+    },
+    {
+      "id": "CHK-01",
+      "section": "5. Checkout (cash)",
+      "title": "Missing phone is rejected",
+      "status": "PASS",
+      "detail": "400 Phone number is required"
+    },
+    {
+      "id": "CHK-02",
+      "section": "5. Checkout (cash)",
+      "title": "Missing address is rejected",
+      "status": "PASS",
+      "detail": "400 Delivery address is required"
+    },
+    {
+      "id": "CHK-03",
+      "section": "5. Checkout (cash)",
+      "title": "Invalid phone number (\"abc\") is rejected",
+      "status": "PASS",
+      "detail": "400 Phone number may only contain digits, spaces and + - . ( )"
+    },
+    {
+      "id": "CHK-04",
+      "section": "5. Checkout (cash)",
+      "title": "Empty cart is rejected",
+      "status": "PASS",
+      "detail": "400 Your cart is empty"
+    },
+    {
+      "id": "CHK-05",
+      "section": "5. Checkout (cash)",
+      "title": "Unknown dish is rejected",
+      "status": "PASS",
+      "detail": "400 Some dishes no longer exist"
+    },
+    {
+      "id": "CHK-06",
+      "section": "5. Checkout (cash)",
+      "title": "Cash order is placed",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"orderId\":\"25726b05-1c24-4fa1-977c-b05449e9d0ee\",\"orderIds\":[\"25726b05-1c24-4fa1-977c-b05449e9d0ee\"]}"
+    },
+    {
+      "id": "CHK-07",
+      "section": "5. Checkout (cash)",
+      "title": "Order total = price × qty + delivery fee",
+      "status": "PASS",
+      "detail": "total 18.5 expected 18.5"
+    },
+    {
+      "id": "CHK-08",
+      "section": "5. Checkout (cash)",
+      "title": "Prices come from the server, not the client",
+      "status": "PASS",
+      "detail": "subtotal 17"
+    },
+    {
+      "id": "CHK-09",
+      "section": "5. Checkout (cash)",
+      "title": "Client-sent price is ignored",
+      "status": "PASS",
+      "detail": "subtotal 17"
+    },
+    {
+      "id": "CHK-10",
+      "section": "5. Checkout (cash)",
+      "title": "Cart with two restaurants is split into two orders",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"orderId\":\"a0a867fb-187a-4957-92d2-a9a0f2b4c5ea\",\"orderIds\":[\"a0a867fb-187a-4957-92d2-a9a0f2b4c5ea\",\"52b"
+    },
+    {
+      "id": "CHK-11",
+      "section": "5. Checkout (cash)",
+      "title": "Placing an order decreases the dish stock",
+      "status": "PASS",
+      "detail": "before 195, after 192"
+    },
+    {
+      "id": "CHK-12",
+      "section": "5. Checkout (cash)",
+      "title": "Ordering more than the stock is rejected",
+      "status": "PASS",
+      "detail": "400 Only 1 \"Toffee's Cake\" left"
+    },
+    {
+      "id": "CHK-13",
+      "section": "5. Checkout (cash)",
+      "title": "Absurd quantity (1,000,000) is rejected",
+      "status": "PASS",
+      "detail": "400 You can order at most 99 of the same dish"
+    },
+    {
+      "id": "CHK-14",
+      "section": "5. Checkout (cash)",
+      "title": "Closed restaurant (switched off) does not accept orders",
+      "status": "PASS",
+      "detail": "400 Sweet Dreams Bakery is not accepting orders right now"
+    },
+    {
+      "id": "CHK-15",
+      "section": "5. Checkout (cash)",
+      "title": "Restaurant outside its opening hours does not accept orders",
+      "status": "PASS",
+      "detail": "400 Sweet Dreams Bakery is closed now (open 03:00–03:01)"
+    },
+    {
+      "id": "CHK-16",
+      "section": "5. Checkout (cash)",
+      "title": "A restaurant account cannot place customer orders",
+      "status": "PASS",
+      "detail": "403 Access denied. Insufficient permissions."
+    },
+    {
+      "id": "CHK-17",
+      "section": "5. Checkout (cash)",
+      "title": "Extremely long address (5,000 chars) is rejected",
+      "status": "PASS",
+      "detail": "400 Address must be at most 200 characters"
+    },
+    {
+      "id": "VCH-01",
+      "section": "6. Vouchers",
+      "title": "20% voucher applied (code is case-insensitive)",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"orderId\":\"ce754b82-3835-4c9f-b6fb-3d63c754d762\",\"orderIds\":[\"ce754b82-3835-4c9f-b6fb-3d63c754d762\"]} discount 3.4"
+    },
+    {
+      "id": "VCH-02",
+      "section": "6. Vouchers",
+      "title": "Fully used voucher is rejected",
+      "status": "PASS",
+      "detail": "400 Voucher is invalid or expired"
+    },
+    {
+      "id": "VCH-03",
+      "section": "6. Vouchers",
+      "title": "Expired voucher is rejected",
+      "status": "PASS",
+      "detail": "400 Voucher is invalid or expired"
+    },
+    {
+      "id": "VCH-04",
+      "section": "6. Vouchers",
+      "title": "Voucher below its minimum order is rejected",
+      "status": "PASS",
+      "detail": "400 Voucher requires a minimum order of $9999"
+    },
+    {
+      "id": "VCH-05",
+      "section": "6. Vouchers",
+      "title": "Voucher not yet approved by admin is rejected",
+      "status": "PASS",
+      "detail": "400 Voucher is invalid or expired"
+    },
+    {
+      "id": "VCH-06",
+      "section": "6. Vouchers",
+      "title": "Another restaurant's voucher does not apply",
+      "status": "PASS",
+      "detail": "400 This voucher does not apply to the restaurants in your cart"
+    },
+    {
+      "id": "VCH-07",
+      "section": "6. Vouchers",
+      "title": "Unknown voucher code is rejected",
+      "status": "PASS",
+      "detail": "400 Voucher is invalid or expired"
+    },
+    {
+      "id": "VCH-08",
+      "section": "6. Vouchers",
+      "title": "Single-use voucher used by two orders at the same time is only accepted once",
+      "status": "PASS",
+      "detail": "statuses 201/400, UsedCount 1"
+    },
+    {
+      "id": "VCH-09",
+      "section": "6. Vouchers",
+      "title": "Public voucher list shows no pending/expired vouchers",
+      "status": "PASS",
+      "detail": "200 {\"success\":true,\"vouchers\":[{\"Code\":\"SWEET840581\",\"DiscountAmount\":1,\"EnterpriseID\":\"dc9257a0-bd4a-477f-b24c-9d46d1000fa"
+    },
+    {
+      "id": "VCH-10",
+      "section": "6. Vouchers",
+      "title": "Admin cannot create a voucher with more than 100% discount",
+      "status": "PASS",
+      "detail": "400 Discount percent must be between 1 and 100"
+    },
+    {
+      "id": "VCH-11",
+      "section": "6. Vouchers",
+      "title": "Restaurant cannot create a negative-amount voucher",
+      "status": "PASS",
+      "detail": "400 Discount amount must be positive"
+    },
+    {
+      "id": "ORD-01",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer can view their own order",
+      "status": "PASS",
+      "detail": "200 {\"id\":\"67719233-5480-416d-96e3-c906d785b69a\",\"customerId\":\"33d29a17-34dd-43b3-bbca-fb7826c69e66\",\"recipientName\":\"Test B"
+    },
+    {
+      "id": "ORD-02",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer cannot view another customer's order (IDOR)",
+      "status": "PASS",
+      "detail": "404 Order not found"
+    },
+    {
+      "id": "ORD-03",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer cannot cancel another customer's order",
+      "status": "PASS",
+      "detail": "404 Order not found"
+    },
+    {
+      "id": "ORD-04",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Restaurant cannot change another restaurant's order",
+      "status": "PASS",
+      "detail": "404 Order not found"
+    },
+    {
+      "id": "ORD-05",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Restaurant cannot read another restaurant's order",
+      "status": "PASS",
+      "detail": "404 Order not found"
+    },
+    {
+      "id": "ORD-06",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Status cannot jump from Pending to Delivered",
+      "status": "PASS",
+      "detail": "400 Cannot change an order from Pending to Delivered"
+    },
+    {
+      "id": "ORD-07",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Unknown status is rejected",
+      "status": "PASS",
+      "detail": "400 Cannot change an order from Pending to Hacked"
+    },
+    {
+      "id": "ORD-08",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Restaurant moves the order Pending → Confirmed → Preparing",
+      "status": "PASS",
+      "detail": "200 {\"success\":true,\"orderId\":\"67719233-5480-416d-96e3-c906d785b69a\",\"status\":\"Preparing\"}"
+    },
+    {
+      "id": "ORD-09",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer cannot cancel once the order is being prepared",
+      "status": "PASS",
+      "detail": "400 This order can no longer be cancelled"
+    },
+    {
+      "id": "ORD-10",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Order reaches Delivered",
+      "status": "PASS",
+      "detail": "200 {\"success\":true,\"orderId\":\"67719233-5480-416d-96e3-c906d785b69a\",\"status\":\"Delivered\"}"
+    },
+    {
+      "id": "ORD-11",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Delivered order cannot be cancelled",
+      "status": "PASS",
+      "detail": "400 Cannot change an order from Delivered to Cancelled"
+    },
+    {
+      "id": "ORD-12",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer can cancel a pending order",
+      "status": "PASS",
+      "detail": "200 Order cancelled"
+    },
+    {
+      "id": "ORD-13",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Cancelling twice is rejected",
+      "status": "PASS",
+      "detail": "400 This order can no longer be cancelled"
+    },
+    {
+      "id": "ORD-14",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Cancelled cash order payment is marked Failed",
+      "status": "PASS",
+      "detail": "Failed"
+    },
+    {
+      "id": "ORD-15",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Order list filter by status works",
+      "status": "PASS",
+      "detail": "200 {\"orders\":[{\"id\":\"67719233-5480-416d-96e3-c906d785b69a\",\"customerId\":\"33d29a17-34dd-43b3-bbca-fb7826c69e66\",\"recipientNa"
+    },
+    {
+      "id": "ORD-16",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Order list never contains other customers' orders",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ORD-17",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Public tracking link does not leak phone/address",
+      "status": "PASS",
+      "detail": "{\"statusCode\":401,\"error\":\"Authentication required\",\"message\":\"Authentication required\"}"
+    },
+    {
+      "id": "RET-01",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Return with an invalid reason is rejected",
+      "status": "PASS",
+      "detail": "400 Invalid reason"
+    },
+    {
+      "id": "RET-02",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Return quantity larger than ordered is rejected",
+      "status": "PASS",
+      "detail": "400 Invalid quantity for a returned item"
+    },
+    {
+      "id": "RET-03",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Valid return request is accepted",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"returnRequest\":{\"id\":\"11cebcda-58c8-4532-aae5-7904617bacdd\",\"orderId\":\"67719233-5480-416d-96e3-c906d785"
+    },
+    {
+      "id": "RET-04",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Second return for the same order is rejected",
+      "status": "PASS",
+      "detail": "400 A return request already exists for this order"
+    },
+    {
+      "id": "RET-05",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Customer cannot request a return on someone else's order",
+      "status": "PASS",
+      "detail": "404 Order not found"
+    },
+    {
+      "id": "RET-06",
+      "section": "7. Order lifecycle & data isolation",
+      "title": "Return on a not-yet-delivered order is rejected",
+      "status": "PASS",
+      "detail": "400 Returns can only be requested for delivered orders"
+    },
+    {
+      "id": "REV-01",
+      "section": "8. Reviews",
+      "title": "Cannot review a restaurant you never ordered from",
+      "status": "PASS",
+      "detail": "403 You can review a restaurant after ordering from it"
+    },
+    {
+      "id": "REV-02",
+      "section": "8. Reviews",
+      "title": "Rating above 5 is rejected",
+      "status": "PASS",
+      "detail": "400 Rating must be a whole number from 1 to 5"
+    },
+    {
+      "id": "REV-03",
+      "section": "8. Reviews",
+      "title": "Rating 0 without comment is rejected",
+      "status": "PASS",
+      "detail": "400 Please add a rating or a comment"
+    },
+    {
+      "id": "REV-04",
+      "section": "8. Reviews",
+      "title": "Non-numeric rating (\"abc\") is rejected",
+      "status": "PASS",
+      "detail": "400 Rating must be a whole number from 1 to 5"
+    },
+    {
+      "id": "REV-05",
+      "section": "8. Reviews",
+      "title": "Extremely long comment (20,000 chars) is rejected",
+      "status": "PASS",
+      "detail": "400 Comment must be at most 200 characters"
+    },
+    {
+      "id": "REV-06",
+      "section": "8. Reviews",
+      "title": "Valid review is accepted",
+      "status": "PASS",
+      "detail": "201 Thank you for your review"
+    },
+    {
+      "id": "REV-07",
+      "section": "8. Reviews",
+      "title": "One customer cannot flood a restaurant with many reviews",
+      "status": "PASS",
+      "detail": "reviews went from 2 to 2"
+    },
+    {
+      "id": "REV-08",
+      "section": "8. Reviews",
+      "title": "Restaurant cannot review (itself)",
+      "status": "PASS",
+      "detail": "403 Access denied. Insufficient permissions."
+    },
+    {
+      "id": "REV-09",
+      "section": "8. Reviews",
+      "title": "Restaurant cannot reply to another restaurant's review",
+      "status": "PASS",
+      "detail": "404 Review not found"
+    },
+    {
+      "id": "PRO-01",
+      "section": "9. Profile & account",
+      "title": "Invalid phone rejected on profile",
+      "status": "PASS",
+      "detail": "400 Enter a Vietnamese phone number starting with 03, 05, 07, 08, 09 (mobile) or 02 (landline)"
+    },
+    {
+      "id": "PRO-02",
+      "section": "9. Profile & account",
+      "title": "Email typo domain (.con) rejected",
+      "status": "PASS",
+      "detail": "400 \".con\" is not a valid ending. Did you mean \".com\"?"
+    },
+    {
+      "id": "PRO-03",
+      "section": "9. Profile & account",
+      "title": "Cannot take another user's email",
+      "status": "PASS",
+      "detail": "409 This email is already used by another account"
+    },
+    {
+      "id": "PRO-04",
+      "section": "9. Profile & account",
+      "title": "Valid profile update works",
+      "status": "PASS",
+      "detail": "200 {\"customer\":{\"CustomerID\":\"4c6c4b54-1798-4ed7-a3fe-80276f4d1f5f\",\"AccountID\":\"12d2c2c3-cc79-4ba2-bd94-1e62409a2e66\",\"Ful"
+    },
+    {
+      "id": "PRO-05",
+      "section": "9. Profile & account",
+      "title": "Fake image (PHP renamed .png) avatar upload is rejected",
+      "status": "PASS",
+      "detail": "400 Avatar must be a JPEG, PNG, WEBP image"
+    },
+    {
+      "id": "FAV-01",
+      "section": "10. Favorites",
+      "title": "Add favorite restaurant",
+      "status": "PASS",
+      "detail": "201 {\"isFavorite\":true}"
+    },
+    {
+      "id": "FAV-02",
+      "section": "10. Favorites",
+      "title": "Adding the same favorite twice does not error",
+      "status": "PASS",
+      "detail": "201 {\"isFavorite\":true}"
+    },
+    {
+      "id": "FAV-03",
+      "section": "10. Favorites",
+      "title": "Favorite status reports true",
+      "status": "PASS",
+      "detail": "200 {\"isFavorite\":true}"
+    },
+    {
+      "id": "FAV-04",
+      "section": "10. Favorites",
+      "title": "Favoriting a non-existent dish is rejected",
+      "status": "PASS",
+      "detail": "404 Dish not found"
+    },
+    {
+      "id": "FAV-05",
+      "section": "10. Favorites",
+      "title": "Remove favorite",
+      "status": "PASS",
+      "detail": "200 {\"isFavorite\":false}"
+    },
+    {
+      "id": "SUP-01",
+      "section": "11. Support tickets",
+      "title": "Too-short ticket is rejected",
+      "status": "PASS",
+      "detail": "400 Subject must be at least 3 characters"
+    },
+    {
+      "id": "SUP-02",
+      "section": "11. Support tickets",
+      "title": "Create a ticket",
+      "status": "PASS",
+      "detail": "201 {\"ticketId\":\"0a5a0e87-3464-4cfe-87c3-ee9799b4d072\"}"
+    },
+    {
+      "id": "SUP-03",
+      "section": "11. Support tickets",
+      "title": "Another customer cannot read the ticket (IDOR)",
+      "status": "PASS",
+      "detail": "404 Ticket not found"
+    },
+    {
+      "id": "SUP-04",
+      "section": "11. Support tickets",
+      "title": "Another customer cannot delete the ticket",
+      "status": "PASS",
+      "detail": "404 Ticket not found"
+    },
+    {
+      "id": "SUP-05",
+      "section": "11. Support tickets",
+      "title": "Support staff can claim the ticket",
+      "status": "PASS",
+      "detail": "201 {\"success\":true}"
+    },
+    {
+      "id": "SUP-06",
+      "section": "11. Support tickets",
+      "title": "Ticket can no longer be edited after it is claimed",
+      "status": "PASS",
+      "detail": "400 This ticket is already being handled and can no longer be edited"
+    },
+    {
+      "id": "SUP-07",
+      "section": "11. Support tickets",
+      "title": "Support staff can reply",
+      "status": "PASS",
+      "detail": "201 {\"success\":true}"
+    },
+    {
+      "id": "SUP-08",
+      "section": "11. Support tickets",
+      "title": "Customer sees the reply",
+      "status": "PASS",
+      "detail": "200 {\"ticket\":{\"id\":\"0a5a0e87-3464-4cfe-87c3-ee9799b4d072\",\"subject\":\"Missing item\",\"description\":\"My order was missing a dr"
+    },
+    {
+      "id": "ENT-01",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Negative price is rejected",
+      "status": "PASS",
+      "detail": "400 Price must be greater than 0"
+    },
+    {
+      "id": "ENT-02",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Empty dish name is rejected",
+      "status": "PASS",
+      "detail": "400 Dish name is required"
+    },
+    {
+      "id": "ENT-03",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Unrealistic price (999,999,999) is rejected",
+      "status": "PASS",
+      "detail": "400 Price must be at most $1,000"
+    },
+    {
+      "id": "ENT-04",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Create a dish",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"food\":{\"FoodID\":\"deb51c1f-e12d-42e5-a875-22c41eca7e4a\",\"EnterpriseID\":\"0b9823c7-829a-430d-bbc8-b9b0a879"
+    },
+    {
+      "id": "ENT-05",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Another restaurant cannot edit this dish",
+      "status": "PASS",
+      "detail": "404 Dish not found"
+    },
+    {
+      "id": "ENT-06",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Restaurant cannot rename another restaurant's dish",
+      "status": "PASS",
+      "detail": "404 Dish not found"
+    },
+    {
+      "id": "ENT-07",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Restaurant cannot delete another restaurant's dish",
+      "status": "PASS",
+      "detail": "404 Dish not found"
+    },
+    {
+      "id": "ENT-08",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Invalid shop phone is rejected",
+      "status": "PASS",
+      "detail": "400 Phone number may only contain digits, spaces and + - . ( )"
+    },
+    {
+      "id": "ENT-09",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Invalid opening hours are rejected",
+      "status": "PASS",
+      "detail": "400 Opening time must be HH:MM (00:00-23:59)"
+    },
+    {
+      "id": "ENT-10",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Withdrawal pays out exactly the available balance (client amount ignored)",
+      "status": "PASS",
+      "detail": "201 {\"success\":true,\"payoutRequest\":{\"id\":\"2d11d9ea-fec1-4306-ad98-d27a3d764817\",\"status\":\"Pending\",\"createdAt\":\"2026-12-07T amount 160.58"
+    },
+    {
+      "id": "ENT-11",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "A second withdrawal while one is pending is rejected",
+      "status": "PASS",
+      "detail": "400 You already have a withdrawal in progress"
+    },
+    {
+      "id": "ENT-12",
+      "section": "12. Restaurant (enterprise) management",
+      "title": "Delete dish without foodId returns 400 (not 500)",
+      "status": "PASS",
+      "detail": "400 foodId is required"
+    },
+    {
+      "id": "ADM-01",
+      "section": "13. Admin operations",
+      "title": "Dashboard summary loads",
+      "status": "PASS",
+      "detail": "200 {\"activeEnterpriseCount\":5,\"customerCount\":8,\"categoriesCount\":7,\"pendingVouchersCount\":4,\"revenueInRange\":842.02,\"order"
+    },
+    {
+      "id": "ADM-02",
+      "section": "13. Admin operations",
+      "title": "Admin locks a customer → they can no longer log in",
+      "status": "PASS",
+      "detail": "201 {\"success\":true} | login 403"
+    },
+    {
+      "id": "ADM-03",
+      "section": "13. Admin operations",
+      "title": "Empty category name is rejected",
+      "status": "PASS",
+      "detail": "400 Category name is required"
+    },
+    {
+      "id": "ADM-04",
+      "section": "13. Admin operations",
+      "title": "Audit log records admin actions",
+      "status": "PASS",
+      "detail": "200 {\"items\":[{\"AuditLogID\":\"d61fb8ad-035f-4c62-b5a7-0186cfa67673\",\"CreatedAt\":\"2026-12-07T03:57:22.167Z\",\"User\":\"admin\",\"Ro"
+    },
+    {
+      "id": "ADM-05",
+      "section": "13. Admin operations",
+      "title": "Audit log never stores passwords",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ADM-06",
+      "section": "13. Admin operations",
+      "title": "Admin cannot lock or delete their own account",
+      "status": "PASS",
+      "detail": "delete 404, lock 400"
+    },
+    {
+      "id": "GEN-01",
+      "section": "14. General robustness",
+      "title": "Malformed JSON returns 400, not 500",
+      "status": "PASS",
+      "detail": "400"
+    },
+    {
+      "id": "GEN-02",
+      "section": "14. General robustness",
+      "title": "Unknown route returns 404 JSON",
+      "status": "PASS",
+      "detail": "404"
+    },
+    {
+      "id": "GEN-03",
+      "section": "14. General robustness",
+      "title": "Health check is up",
+      "status": "PASS",
+      "detail": "200"
+    },
+    {
+      "id": "GEN-04",
+      "section": "14. General robustness",
+      "title": "No stack traces or internals in responses",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "GEN-05",
+      "section": "14. General robustness",
+      "title": "Huge payload (5,000 cart lines) does not crash the server",
+      "status": "PASS",
+      "detail": "413 Request is too large"
+    },
+    {
+      "id": "GEN-06",
+      "section": "14. General robustness",
+      "title": "CORS does not allow arbitrary origins",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "GEN-07",
+      "section": "14. General robustness",
+      "title": "Server does not advertise its framework (X-Powered-By)",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}
